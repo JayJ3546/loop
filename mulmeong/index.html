@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>찻주전자 마을 바다</title>
+<meta name="description" content="집에서 물멍하려고 만든 3D 바닷속 수족관">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="물멍 바다">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2f9fd0">
+<style>
+@font-face{font-family:Jua;src:url(jua-ko.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jua;src:url(jua-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF}
+</style>
+<style>
+:root{--ink:#16384a;--panel:rgba(255,255,255,.86);--wall:#2f9fd0;--on:#0e7c86;--soft:rgba(22,56,74,.09);color-scheme:light}
+body.night{--ink:#eef7ff;--panel:rgba(30,24,66,.8);--wall:#12246e;--on:#ffcf5c;--soft:rgba(255,255,255,.13);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:16px/1.4 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;transition:background .9s;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ui{transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
+body.clean .ui{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="열대어와 해파리가 사는 3D 바닷속"></canvas>
+<style>
+header{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(14px,calc(env(safe-area-inset-top) + 6px));pointer-events:none;color:#0c3352}
+.night header{color:#fff}
+h1{font-size:clamp(27px,5vw,42px);font-weight:400;line-height:1.1;margin:0}
+header p{margin:4px 0 0;font-size:16px;display:flex;gap:5px}
+h1{transition:opacity .4s}.near h1{opacity:0}.near header p{position:absolute;top:0;left:0;margin:0;white-space:nowrap;color:#fff;background:#16384acc;border-radius:16px;padding:4px 12px}
+#num{display:inline-block}
+#num.roll{animation:roll .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes roll{from{transform:translateY(90%);opacity:0}}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:20px;color:#0c3352}
+#load i{display:inline-block;width:10px;height:10px;margin:12px 4px;border-radius:50%;background:#fff;animation:dot .9s infinite alternate}
+#load i:nth-of-type(2){animation-delay:.2s}#load i:nth-of-type(3){animation-delay:.4s}
+@keyframes dot{to{transform:scale(1.6)}}
+</style>
+<header class="ui"><h1>찻주전자 마을<br>바다</h1><p>지금 <span id="num">0</span>마리가 살아요</p></header>
+<div id="load"><span id="lt">물을 채우는 중</span><div><i></i><i></i><i></i></div></div>
+<style>
+#card{position:fixed;left:50%;bottom:232px;width:min(340px,calc(100% - 32px));transform:translate(-50%,16px) scale(.94);opacity:0;visibility:hidden;background:var(--panel);border-radius:26px;padding:14px 16px;transition:.35s cubic-bezier(.2,1.4,.4,1);display:grid;grid-template-columns:68px 1fr;gap:2px 12px;align-items:center}
+#card.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#card img{width:68px;height:68px;grid-row:span 2}
+#card b{font-weight:400;font-size:21px}#card p{margin:0;font-size:15px}
+#card div{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+#card button{flex:1;border-radius:22px;background:var(--soft)}
+#card #fol{background:var(--on);color:#fff}.night #card #fol{color:#2a1c48}
+#toast{position:fixed;left:50%;top:calc(118px + env(safe-area-inset-top));transform:translate(-50%,-14px);opacity:0;visibility:hidden;background:#16384a;color:#fff;border-radius:24px;padding:3px 18px;min-height:44px;display:flex;align-items:center;gap:12px;transition:.3s;white-space:nowrap;font-size:15px}
+#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#toast button{color:#ffd76a}#toast button[hidden]{display:none}
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 20px));background:var(--panel);border-radius:30px;padding:10px}
+.strip{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border-radius:22px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:1 0 74px;padding:2px 2px 6px;border-radius:20px;font-size:14px;scroll-snap-align:start;transition:transform .25s cubic-bezier(.2,1.8,.4,1),background .2s}
+.strip button:active{transform:scale(.9);background:var(--soft)}
+.strip img.j{background:#1b8ea3;border-radius:16px}.strip img{display:block;width:58px;height:50px;object-fit:contain;margin:0 auto 1px;pointer-events:none}
+.row{display:flex;gap:8px;margin-top:8px}
+#view{position:relative;flex:2.1;display:flex;background:var(--soft);border-radius:23px;padding:3px}
+#view::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:20px;background:var(--on);transform:translateX(calc(var(--i,0)*100%));transition:transform .4s cubic-bezier(.2,1.2,.3,1)}
+#view button{flex:1;position:relative;padding:0;font-size:15px;white-space:nowrap}#edit{background:#0e7c86;color:#fff}
+#view [aria-pressed=true]{color:#fff}.night #view [aria-pressed=true]{color:#2a1c48}
+.act{flex:1;background:var(--soft);border-radius:23px;padding:0 10px;white-space:nowrap}
+#fish,#more{display:none}[data-o=tfish] #fish,[data-o=tmore] #more{display:flex}#more{margin-top:0}
+#play{background:#ffd05a;color:#4a2a10}.six{gap:6px}.six .act{flex:1 1 0;padding:0 2px;font-size:15px}
+.act[aria-pressed=true]{background:var(--on);color:#fff}.night .act[aria-pressed=true]{color:#2a1c48}
+#feed{background:#ff6b4a;color:#fff}
+@media(min-width:760px){#card{left:auto;right:24px;bottom:232px;transform:translateY(16px)}#card.on{transform:none}#toast{top:calc(26px + env(safe-area-inset-top))}}
+</style>
+<section id="card" class="ui" aria-live="polite"><img id="ci" alt=""><b id="cn"></b><p id="cp"></p><div><button id="fol">따라가기</button><button id="cx">닫기</button></div></section>
+<div id="toast" role="status"><span id="tt"></span><button id="undo" hidden>되돌리기</button></div>
+<nav id="dock" class="ui dock" data-o="tfish" aria-label="수족관 꾸미기">
+<div id="fish" class="strip"></div>
+<div id="more" class="row six"><button class="act" id="call" aria-pressed="false">따라와</button><button class="act" id="night" aria-pressed="false">밤</button><button class="act" id="snd" aria-pressed="false">음악</button><button class="act" id="hide" aria-label="메뉴 숨기기">화면만</button><button class="act" id="reset" aria-label="처음 상태로">처음</button></div>
+<div class="row"><div id="view"><button data-v="0" aria-pressed="true">전체</button><button data-v="1" aria-pressed="false">마을</button><button data-v="2" aria-pressed="false">유적</button><button data-v="3" aria-pressed="false">해파리</button></div></div>
+<div class="row six"><button class="act" id="tfish" aria-pressed="true">물고기</button><button class="act" id="feed">먹이</button><button class="act" id="play" aria-label="물고기 놀이 보기">놀이</button><button class="act" id="edit">꾸미기</button><button class="act" id="tmore" aria-pressed="false">더보기</button></div>
+</nav>
+<style>
+#deco{display:none}.decorating #deco{display:block}.decorating #dock{display:none}
+#dh{margin:2px 8px 6px;font-size:16px;text-align:center}
+#items img{background:#1b8ea3;border-radius:16px}#items button{flex-basis:84px;font-size:13px;white-space:nowrap}
+.none .need{opacity:.35;pointer-events:none}#done{background:#ff6b4a;color:#fff}
+</style>
+<section id="deco" class="ui dock none" aria-label="꾸미기"><p id="dh"></p><div id="items" class="strip"></div>
+<div class="row six"><button class="act need" id="turn">돌리기</button><button class="act need" id="sizeb">크기</button><button class="act need" id="hue">색깔</button><button class="act need" id="del">치우기</button><button class="act" id="done">완료</button></div></section>
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body></html>
