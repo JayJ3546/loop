@@ -1,0 +1,80 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>2027 VIP 유지 계산기 · 2유대디</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#163735;margin:0;font:15px/1.6 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.03em}main{max-width:790px;margin:auto;padding:22px 15px 100px}header,.flex,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}header{font-weight:800}small,p{font-size:14px;color:#536966}h1{font-size:clamp(26px,5vw,40px);line-height:1.25;letter-spacing:-.06em;margin:26px 0 8px}h2{font-size:20px;margin:0 0 12px}p{margin:7px 0 14px}section,article,details{background:white;border:1px solid #e1e6de;border-radius:20px;padding:clamp(14px,3vw,24px);margin:14px 0}button,input,select{font:inherit;font-size:16px;color:inherit;border:1px solid #cfdbd7;border-radius:11px;background:white;padding:10px 6px;min-width:0}button,summary,select{cursor:pointer;font-weight:700}nav button,.flex label{flex:1}button[aria-pressed=true]{background:#006859;color:white;border-color:#006859}input,select{display:block;width:100%;margin-top:5px;background:#f6f9f7}input{text-align:right;padding-right:12px}label{font-size:14px;font-weight:650;min-width:0}.row{padding:14px 0;border-top:1px solid #e1e6de}.step{display:flex;align-items:center;gap:8px;margin-top:10px}.step button{width:52px;height:46px;font-size:22px;line-height:1;padding:0}.step b{min-width:48px;text-align:center;font-size:18px}.step small{margin-left:auto}.none{display:flex;align-items:center;gap:10px;padding:14px 0;border-top:1px solid #e1e6de;font-size:15px}.none input{width:22px;height:22px;margin:0;accent-color:#006859}button:disabled{opacity:.45;cursor:default}article,footer{background:#123e39;color:white}article small,article p{color:#cbe1dc}strong{color:#dcff8c;font-size:clamp(21px,4vw,30px);display:block}article .flex{margin:8px 0}footer{position:fixed;bottom:0;left:0;width:100%;justify-content:center;padding:12px 6px calc(12px + env(safe-area-inset-bottom));font-size:14px}footer a{color:#dcff8c;margin-left:6px}a{color:#006859;text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}td,th{padding:10px 2px;border-bottom:1px solid #dae5df}th{background:#ecf5ed}h3{margin:18px 0 3px;font-size:17px}summary{font-size:16px}em{color:#007261;font-style:normal;font-weight:800}.tag{background:#dcff8c;padding:3px 9px;border-radius:20px;font-size:13px}#hint{background:#eff6e5;padding:12px;border-radius:12px}#sticky{font-weight:700}#result{scroll-margin:15px}button:focus-visible{outline:3px solid orange}
+@media print{footer,button:not([aria-pressed=true]){display:none}section,article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main><header><span>2유대디　<span class=tag>무료 나눔</span></span><a href="#compare">3사 비교표 ↓</a></header>
+<h1>2027년에도 VIP,<br>유지하는 게 이득일까?</h1>
+<p>한 사람의 1년 기준으로 통신비와 실제로 아끼는 금액을 비교해 보세요.</p>
+<noscript>계산하려면 사파리나 크롬에서 열어 주세요.</noscript>
+<nav id=carriers></nav>
+<section><h2>01　매달 얼마 내세요?</h2>
+<p>약정·결합 할인을 적용하고 단말기 할부금은 뺀 월 청구액을 적어 주세요. 가족 결합액이 달라지면 두 칸 모두 가족 전체 금액으로 비교하세요.</p>
+<div class=flex><label>현재 요금 (원)<input id=now inputmode=numeric placeholder="예) 69,000"></label><label>변경 후 요금 (원)<input id=next inputmode=numeric placeholder="예) 59,000"></label></div>
+<label>변경 후 멤버십<select id=keep><option value=0>VIP 혜택이 사라져요</option><option value=1>같은 VIP 혜택이 유지돼요</option></select></label>
+<p id=hint></p></section>
+<section><h2>02　어떤 혜택을 쓰세요?</h2><b id=quota></b>
+<p>1년 동안 실제로 쓸 횟수만 +로 골라 주세요. 혜택은 한 달에 하나만 쓸 수 있어서 전체 횟수를 합쳐서 세요.</p>
+<p>금액은 예시예요. VIP 없이도 9천 원에 보던 영화라면 9천 원만 입력하세요. 1+1은 원래 두 장을 살 때 절약하는 차액만 넣어 주세요.</p>
+<div id=benefits></div><label class=none><input type=checkbox id=none>쓰는 선택 혜택이 없어요</label><div id=count aria-live=polite></div></section>
+<section><h2>03　추가로 아끼는 돈이 있나요?</h2>
+<p>이미 선택한 혜택과 전 등급 공통 할인은 빼주세요. 차이가 없으면 0원으로 두세요.</p>
+<label>선택 혜택 외 VIP 추가 할인 (연간 합계 · 원)<input id=extra inputmode=numeric placeholder="0"></label>
+<label>현재 요금제에서만 아끼는 구독료 등 (월 · 원)<input id=ott inputmode=numeric placeholder="0"></label>
+<label>변경할 때 한 번 내는 비용 (위약금 등 · 원)<input id=fee inputmode=numeric placeholder="0"></label></section>
+<article id=result><small>첫 12개월 예상 결과</small><strong id=verdict></strong><div id=lines></div><p id=note></p><nav><button style="color:#183a35" id=copy>결과 복사</button><button style="color:#183a35" id=reset>초기화</button></nav><textarea hidden id=manual style="width:100%;height:180px" readonly></textarea></article>
+<section id=compare><h2>통신 3사 VIP 한눈에 비교</h2>
+<table><tr><th>연간 기준</th><th>SKT</th><th>KT</th><th>LG U+</th></tr><tr><td>선택 혜택</td><td>VIP PICK</td><td>VIP 초이스</td><td>VIP콕</td></tr><tr><td>통합 한도</td><td>12회</td><td>6회</td><td>12회</td></tr><tr><td>영화 무료</td><td>3회</td><td>6회</td><td>3회</td></tr><tr><td>영화 1+1</td><td>9회</td><td>동반 할인*</td><td>9회</td></tr></table>
+<p>월 1회 선택 한도에 영화도 포함돼요. *KT 동반 할인은 무료 1+1과 다르며 추가로 절약하는 금액만 별도 입력하세요.</p>
+<small>2026.12.31 확인 · 일반 VIP 기준 · 아래 항목을 눌러 변경 내용을 확인하세요.</small>
+<details><summary>SKT　연말 종료 3곳 · 1월 축소 3곳</summary>
+<h3>12월 30~31일 종료</h3>더벤티 10%, 위미트 25%, 자란다 기질 분석 50% 및 신규 돌봄 5천 원 할인
+<h3>1월 4일 변경</h3>도원스타일 최소 결제 3만 → 5만 원, VIP·골드 10%, 실버 5%. 크래버대게나라 VIP 8% → 5%. 텐바이텐 디자인 문구 15% → 10%.
+<h3>최근 추가</h3>11월 잠바 전 등급 10%. 1월 4~8일 투썸플레이스 지정 음료 VIP 40%는 한시 행사예요.
+<p><a href="https://m.tworld.co.kr/customer/svc-info/notice?category=membership">제휴 공지</a> · <a href="https://sktmembership.tworld.co.kr/mps/pc-bff/program/vippick.do">VIP PICK</a></p></details>
+<details><summary>KT　VIP와 VVIP 구분하기</summary><p>1월 신규·종료 제휴사 전체 명단은 미확인입니다. 2026년 VVIP 영화 12회 중 6회는 한시 프로모션으로 2027년 연장 여부가 확인되지 않았어요. 이 계산기는 일반 VIP 연 6회를 적용합니다.</p>
+<a href="https://membership.kt.com/vip/choice/ChoiceInfo.do">VIP 초이스</a> · <a href="https://membership.kt.com/vip/choice/VvipChoiceInfo.do">VVIP 안내</a> · <a href="https://membership.kt.com/guide/system/s_SystemInfo.do">등급 기준</a></details>
+<details><summary>LG U+　종료 10곳 · 변경 3곳 · 신규 10곳</summary>
+<h3>1월 1일 종료</h3>굽네치킨, 카모아 VIP콕, 라그릴리아, 유가네닭갈비, 유니스터디, 위피, 미몽, 삼산회관의 공지된 제휴 혜택
+<h3>1월 1일 변경</h3>아쿠아필드·스파랜드 평일 30% → 주말 포함 25% (동반 1인). 클룩 월 1회 10% → 분기 1회 호텔 7%·교통 4%·액티비티 5%. 최소 구매액은 각각 45만·5만·10만 원이에요.
+<h3>2월 1일 종료</h3>딸기콩 VIP콕 1개월 무료이용권, 우파루 오딧세이 쿠폰
+<h3>1월 1일 추가 · 전 등급</h3>사조몰 10% (최대 1만 원), 그레인온·비에날씬 특판몰 20%
+<h3>12월 추가 · 전 등급</h3>롯데마트 제타, 트루엔, 디커빈, 왓더버거, 동아사이언스 잡지 무료체험, 풀무원 디자인밀, LF몰
+<p><a href="https://www.lguplus.com/support/service/notice/membership/2543">1월 종료</a> · <a href="https://www.lguplus.com/support/service/notice/membership/2562">2월 종료</a> · <a href="https://www.lguplus.com/support/service/notice/membership/2555">변경</a> · <a href="https://www.lguplus.com/support/service/notice/membership/2544">12월 신규</a> · <a href="https://www.lguplus.com/support/service/notice/membership/2559">1월 신규</a> · <a href="https://app.lguplus.com/plus/detail/94">VIP콕</a></p></details>
+<p>공개된 주요 공지와 현행 혜택을 기준으로 만든 독립 자료예요. 2027년 중 제휴 조건은 바뀔 수 있어요. 요금제 변경 전에 통신사 앱에서 등급과 잔여 횟수를 확인하세요.</p></section>
+<small>© 2유대디 · 링크로 자유롭게 공유해 주세요<br>입력값은 전송하거나 저장하지 않아요. 새로고침하면 초기화돼요.</small></main>
+<footer><span id=sticky></span><a href="#result">결과 보기</a></footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ko-KR')+'원',num=id=>Number($(id).value.replace(/,/g,'')),names=['SKT','KT','LG U+'],hints=['가입기간과 납부 실적으로도 VIP가 될 수 있어요. 2027년 정기 산정은 2025년 10월~2026년 9월 납부 기준입니다.','휴대폰·인터넷·IPTV·집전화·인터넷전화의 인정 금액 합계가 연 100만 원 이상이면 VIP 이상 대상이 될 수 있어요.','월 74,800원 이상 요금제면 VIP예요. 휴대폰·인터넷·TV·스마트홈·인터넷전화 요금 합계로도 등급이 정해지니, 요금제를 낮추기 전에 앱에서 내 등급을 확인하세요. 2027년 등급은 2025년 11월~2026년 10월 요금 기준이에요.']
+let c=0,states=[],summary=''
+function init(){
+states=names.map((n,i)=>({rows:[['영화 무료',12000,i===1?6:3,0],...(i===1?[]:[['영화 1+1',12000,9,0]]),[["T 우주패스 할인","카페 무료 음료","카페 사이즈업"][i],[4900,4500,1000][i],i===1?6:12,0],['기타 선택 혜택 A',0,12,0],['기타 선택 혜택 B',0,12,0]]}))
+document.querySelectorAll('input').forEach(e=>e.value='');$('none').checked=false
+$('keep').value='0';c=0;choose(0)}
+function choose(i){
+if(i!==c){states[c].extra=$('extra').value;states[c].keep=$('keep').value;states[c].none=$('none').checked;$('none').checked=!!states[i].none;$('extra').value=states[i].extra||'';$('keep').value=states[i].keep||'0'}
+c=i;$('hint').textContent=hints[c];$('quota').textContent=['VIP PICK','VIP 초이스','VIP콕'][c]+' · 월 1회, 연 '+(c===1?6:12)+'회까지'
+$('carriers').innerHTML=names.map((n,j)=>'<button aria-pressed="'+(c===j)+'" onclick="choose('+j+')">'+n+'</button>').join('')
+$('benefits').innerHTML=states[c].rows.map(([n,v,max],j)=>'<div class=row><div class=flex><b>'+n+'</b><label style="max-width:46%">1회 절약액 (원)<input inputmode=numeric data-j="'+j+'" value="'+v.toLocaleString('ko-KR')+'"></label></div><div class=step><button aria-label="'+n+' 1회 빼기" onclick="step('+j+',-1)">−</button><b id="used'+j+'"></b><button aria-label="'+n+' 1회 더하기" onclick="step('+j+',1)">+</button><small id="sum'+j+'"></small></div></div>').join('')
+calc()}
+function step(j,d){states[c].rows[j][3]+=d;$('none').checked=false;calc()}
+function calc(){
+let r=states[c].rows,limit=c===1?6:12,total=r.reduce((t,x)=>t+x[3],0),amount=0,same=num('keep')===1
+r.forEach(([n,v,max,used],j)=>{
+amount+=v*used;$('used'+j).textContent=used+'회';$('sum'+j).textContent='최대 '+Math.min(max,limit)+'회 · '+fmt(used*v)
+let [minus,plus]=document.querySelectorAll('.step')[j].querySelectorAll('button')
+minus.disabled=!used;plus.disabled=used>=max||total>=limit})
+$('count').textContent=total+' / '+limit+'회 선택 · 연 '+fmt(amount)+(same?' (변경 후에도 유지)':'')
+let vip=same?0:amount+num('extra'),sub=num('ott')*12,delta=num('now')-num('next'),cost=delta*12,fee=num('fee'),net=vip+sub+fee-cost,paid=$('now').value!==''&&$('next').value!=='',ready=paid&&(total>0||same||$('none').checked)
+let title=!paid?'두 요금을 입력해 주세요':!ready?'쓰는 혜택을 골라 주세요':net===0?'두 요금제 비용이 같아요':(net>0?'현재 유지':'요금제 변경')+' 시 연 '+fmt(Math.abs(net))+' 이득'
+$('verdict').textContent=title;$('sticky').textContent=title
+let items=[['현재 요금 − 변경 요금 (연)',paid?fmt(cost):'—'],['변경 시 사라지는 VIP 할인',fmt(vip)],['사라지는 구독 등 혜택',fmt(sub)],['변경 시 일회성 비용',fmt(fee)]]
+$('lines').innerHTML=items.map(([k,v])=>'<div class=flex><span>'+k+'</span><b>'+v+'</b></div>').join('')
+$('note').textContent=!ready?'':'일회성 비용을 빼면 월 '+fmt(Math.round((vip+sub)/12))+'까지 더 내도 유지할 만해요.'+(same?' 양쪽에 공통인 VIP 할인은 제외했어요.':'')+(r.some(x=>x[3]&&!x[1])?' 선택한 혜택 중 절약액이 0원인 항목이 있어요.':'')
+$('copy').disabled=!ready;$('copy').textContent='결과 복사';$('manual').hidden=true
+summary=['2027 '+names[c]+' VIP · 2유대디',title,...items.map(x=>x.join(' ')),$('note').textContent].join('\n')}
+document.addEventListener('input',e=>{let el=e.target;if(el.id==='none'){if(el.checked)states[c].rows.forEach(x=>x[3]=0)}else if(el.tagName==='INPUT'){let v=el.value.replace(/[^0-9]/g,'').slice(0,9);el.value=v?Number(v).toLocaleString('ko-KR'):'';if(el.dataset.j!==undefined)states[c].rows[el.dataset.j][1]=Number(v)}calc()})
+$('keep').onchange=calc;$('reset').onclick=()=>{if(confirm('세 통신사의 입력을 모두 지울까요?'))init()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copy').textContent='복사 완료'}catch{$('manual').hidden=false;$('manual').value=summary;$('manual').select()}}
+init()
+</script></html>
