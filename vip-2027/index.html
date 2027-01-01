@@ -35,7 +35,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#123e39;color:#fff;disp
 
 <details class=box><summary>해당되면 눌러 주세요 (OTT·위약금 등)</summary><p>없으면 그냥 넘어가도 돼요.</p>
 <label>요금제에 포함된 넷플릭스 같은 구독료 (한 달)<input id=ott inputmode=numeric placeholder="0"></label>
-<label>요금제 바꿀 때 내는 위약금 (한 번)<input id=fee inputmode=numeric placeholder="0"></label>
+<label>요금제 바꿀 때 내는 돈 (위약금·지원금 차액, 한 번)<input id=fee inputmode=numeric placeholder="0"></label>
 <label>그 밖에 VIP라서 더 받는 할인 (1년)<input id=extra inputmode=numeric placeholder="0"></label>
 <label>요금제를 낮춰도 VIP가 유지되나요?<select id=keep><option value=0>아니요 / 잘 모르겠어요</option><option value=1>네, 유지돼요</option></select></label></details>
 
@@ -45,15 +45,18 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#123e39;color:#fff;disp
 
 <section><h2>요금 낮추기 전에 확인하세요</h2><p id=hint style="margin:8px 0 0"></p></section>
 
-<h2 style="margin:28px 0 0">2027년에 바뀌는 혜택</h2><p>통신사를 누르면 펼쳐져요. 2026년 12월 31일에 확인한 내용이에요.</p>
+<h2 style="margin:28px 0 0">2027년에 바뀌는 혜택</h2><p>통신사를 누르면 펼쳐져요. 2027년 1월 1일에 확인한 내용이에요.</p>
 <details class="box news"><summary>SKT · 종료 3, 축소 3, 신규 1</summary>
 <h3>12월 30~31일에 끝나요</h3><ul><li>더벤티 10% 할인</li><li>위미트 25% 할인</li><li>자란다 기질 분석 50%, 첫 돌봄 5,000원 할인</li></ul>
 <h3>1월 4일부터 줄어요</h3><ul><li>도원스타일: 3만원 이상 → 5만원 이상 살 때 할인 (VIP·골드 10%, 실버 5%)</li><li>크래버대게나라: VIP 8% → 5%</li><li>텐바이텐 디자인 문구: 15% → 10%</li></ul>
 <h3>새로 생겼어요</h3><ul><li>잠바 10% 할인 (모든 등급)</li></ul>
 <p><a href="https://m.tworld.co.kr/customer/svc-info/notice?category=membership">SKT 공지</a> · <a href="https://sktmembership.tworld.co.kr/mps/pc-bff/program/vippick.do">VIP PICK</a> · <a href="https://sktmembership.tworld.co.kr/mps/pc-bff/grade/gradeinfo/gradeInfo.do">등급 기준</a></p></details>
-<details class="box news"><summary>KT · 1월 변경은 앱에서 확인</summary><p>1월 제휴 변경 공지가 올라와 있는데, 자세한 내용은 아직 확인하지 못했어요. KT 멤버십 앱 공지사항에서 봐 주세요.</p>
-<ul><li>VVIP 영화 무료 12회는 2026년 행사(기본 6회 + 추가 6회)였어요. 2027년에도 이어지는지는 확인이 필요해요.</li><li>이 계산기는 VIP 기준(1년 6회)이에요.</li></ul>
-<p><a href="https://membership.kt.com/">KT 멤버십</a> · <a href="https://membership.kt.com/vip/choice/ChoiceInfo.do">VIP 초이스</a> · <a href="https://membership.kt.com/guide/system/s_SystemInfo.do">등급 기준</a></p></details>
+<details class="box news"><summary>KT · 영화 혜택 변경, 종료 3, 신규 5</summary>
+<h3>VIP 영화 혜택이 바뀌었어요</h3><ul><li>2026년: 무료 1년 6번</li><li>2027년: 무료 3번 + 1+1 3번 (롯데시네마)</li><li>VVIP는 1년 12번 무료 그대로예요</li></ul>
+<h3>2월 1일에 끝나요</h3><ul><li>이니스프리, 블루보틀, 래디오비즈</li></ul>
+<h3>1월 1일에 새로 생겼어요</h3><ul><li>에버랜드: 본인 50%, 동반 3인 30% (2월 28일까지)</li><li>롯데월드: 본인 45%, 동반 3인 30% (1월 31일까지)</li><li>롯데월드 아쿠아리움: 본인·동반 40% (1월 31일까지)</li><li>로봇랜드: 종일권 본인 40%, 동반 3인 30%</li><li>유어버스데이: 15% 쿠폰 (최대 1만원)</li></ul>
+<h3>조건이 바뀌었어요</h3><ul><li>키즈카페(챔피언·플레이타임·상상스케치): VIP초이스 최대 11,000원, 모든 등급 최대 7,000원 할인</li><li>아쿠아필드·스파랜드: 2월 1일부터 평일·주말 25% (최대 2인)</li></ul>
+<p><a href="https://inside.kt.com/html/notice/notice_detail.html?bno=13473">KT 1월 공지</a> · <a href="https://membership.kt.com/culture/movie/MovieInfo.do">영화 혜택</a> · <a href="https://membership.kt.com/guide/system/s_SystemInfo.do">등급 기준</a></p></details>
 <details class="box news"><summary>LG U+ · 종료 10, 변경 3, 신규 10</summary>
 <h3>1월 1일에 끝나요</h3><ul><li>굽네치킨, 카모아(VIP콕), 라그릴리아, 유가네닭갈비, 유니스터디, 위피, 미몽, 삼산회관</li></ul>
 <h3>2월 1일에 끝나요</h3><ul><li>딸기콩(VIP콕), 우파루 오딧세이</li></ul>
@@ -68,7 +71,7 @@ names=['SKT','KT','LG U+'],limits=[12,6,12],
 // [이름, 설명, 1회 금액, 1년 최대]
 base=[
 [['영화 무료','CGV',12000,3],['영화 1+1','CGV, 한 장 값 할인',12000,9],['T 우주패스 쿠폰','4,900원 쿠폰 1장 기준',4900,12],['다른 VIP 혜택','금액을 직접 적어 주세요',0,12]],
-[['영화 무료','롯데시네마, 본인만',12000,6],['스타벅스 할인','4,000원 할인 기준',4000,6],['다른 VIP 혜택','금액을 직접 적어 주세요',0,6]],
+[['영화 무료','롯데시네마, 본인만',12000,3],['영화 1+1','롯데시네마, 한 장 값 할인',12000,3],['스타벅스 할인','4,000원 할인 기준',4000,6],['다른 VIP 혜택','금액을 직접 적어 주세요',0,6]],
 [['영화 무료','CGV',12000,3],['영화 1+1','CGV, 한 장 값 할인',12000,9],['스타벅스 사이즈업','더블 사이즈업',1400,12],['다른 VIP 혜택','금액을 직접 적어 주세요',0,12]]],
 hints=['휴대폰 요금을 낮춰도 VIP가 유지될 수 있어요. SKT는 1년 납부액이 가입 2~5년은 90만원, 5년 이상은 60만원 이상이면 VIP예요. 2027년 등급은 2025년 10월~2026년 9월 납부액으로 정해져요. 부가세, 기기값, 결합 할인 금액은 빼고 계산해요.',
 '휴대폰 요금을 낮춰도 VIP가 유지될 수 있어요. KT는 휴대폰, 인터넷, TV, 집전화, 인터넷전화를 합쳐 1년에 100만원 이상이면 VIP예요. KT 멤버십 앱에서 내 등급을 먼저 확인해 주세요.',
