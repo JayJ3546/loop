@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f1e9"><title>2유대디 · 앞뒤 시간표 만들기</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="top-inner"><div class="wordmark"><span class="mark">2yu</span><span>2유대디의 작은 문구점</span></div><button id="reset" class="ghost" type="button">새로 만들기</button></div></header>
+<main class="shell">
+  <section class="hero"><div><h1>내 손으로 만드는<br>앞뒤 시간표</h1><p>학교 수업은 앞면, 하교 후 일정은 뒷면.<br>포토카드 키링에 쏙 넣는 나만의 시간표예요.</p></div><div class="hero-art" id="heroArt"></div></section>
+  <div class="workspace">
+    <section class="editor">
+      <div class="panel"><div class="section-head"><h2>캐릭터 고르기</h2><span id="selectedCount" class="muted"></span></div><div class="characters" id="characters"></div><p class="hint">여러 캐릭터를 고르면 같은 시간표를 각 디자인으로 출력할 수 있어요.</p></div>
+      <div class="panel"><div class="section-head"><h2>시간표 작성</h2><button id="clear" class="ghost small">내용 비우기</button></div>
+        <div class="identity"><label>이름<input id="name" maxlength="12" placeholder="이름"></label><label>학년<input id="grade" maxlength="2" inputmode="numeric" placeholder="학년"></label><label>반<input id="className" maxlength="3" placeholder="반"></label></div>
+        <div class="tabs" role="tablist"><button class="tab active" id="frontTab" role="tab" aria-selected="true">앞면 · 학교 수업</button><button class="tab" id="backTab" role="tab" aria-selected="false">뒷면 · 하교 후</button></div>
+        <div id="frontEditor"><div class="section-head compact"><label for="periods">수업 교시</label><select id="periods"><option value="4">4교시</option><option value="5">5교시</option><option value="6">6교시</option><option value="7">7교시</option></select></div><div class="editable" id="schoolInputs"></div></div>
+        <div id="backEditor" hidden><div class="section-head compact"><label for="events">하루 일정 칸</label><select id="events"><option value="1">1칸</option><option value="2">2칸</option><option value="3">3칸</option><option value="4">4칸</option></select></div><div class="editable" id="afterInputs"></div><p class="hint">시간이 정해지지 않았으면 비워도 돼요. 돌봄, 늘봄, 학원, 귀가 등 자유롭게 적으세요.</p></div>
+        <p class="hint">모두 비워 두면 손으로 직접 쓰는 도안이 됩니다. 입력 내용은 이 브라우저에만 저장됩니다.</p>
+      </div>
+      <div class="panel add-panel"><div><h2>인쇄할 세트</h2><p class="hint" id="addHint"></p></div><div class="qty"><button id="minus" aria-label="수량 줄이기">−</button><output id="qty">1</output><button id="plus" aria-label="수량 늘리기">+</button></div><button id="add" class="primary">인쇄 목록에 담기</button></div>
+    </section>
+    <aside class="preview"><div class="panel preview-panel"><div class="section-head"><h2>미리보기</h2><span class="size">85 × 55 mm</span></div><div id="previewOptions" class="preview-options"></div><div class="preview-pair"><div><div class="face-label">앞면 <span>학교 수업</span></div><div class="card-wrap" id="frontPreview"></div></div><div><div class="face-label">뒷면 <span>하교 후 일정</span></div><div class="card-wrap" id="backPreview"></div></div></div><p class="hint">실제 키링 내부 크기와 맞는지 한 번 먼저 인쇄해 보세요.</p></div>
+    <div class="panel queue-panel"><div class="section-head"><h2>인쇄 목록</h2><span class="muted" id="queueCount">0세트</span></div><div id="queue"></div><div id="sheetSummary" class="print-summary"></div><label class="fill-option" for="fillMode">남는 A4 자리<select id="fillMode"><option value="blank">비워 두기</option><option value="spare">같은 시간표 예비 세트로 채우기</option><option value="extras">이름표 + 캐릭터 카드로 채우기</option></select></label><button class="primary print-button" id="print">A4 인쇄 / PDF 저장</button><p class="hint">한 장에 최대 4세트(앞면+뒷면)를 나란히 출력합니다. 용지 A4, 배율 100%로 맞추고 머리글·바닥글은 끄세요. 두 장을 오려 등을 맞대어 키링에 끼우세요.</p></div></aside>
+  </div>
+  <footer>2유대디 · 개인 소장용 팬메이드 도안. 캐릭터 권리는 원작자 및 권리자에게 있습니다.</footer>
+</main>
+<div id="printRoot" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body></html>
