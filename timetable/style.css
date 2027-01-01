@@ -11,3 +11,4 @@
 .char-drawing{grid-template-columns:minmax(0,1fr);align-content:center}.char-drawing .sprite{height:auto!important;aspect-ratio:var(--ar)}
 /* 긴 글자는 칸에 맞게 줄이되, 입력 중엔 16px 유지(아이폰 자동 확대 방지) */
 .editable{container-type:inline-size}.cell-input:not(:focus):not(:placeholder-shown){font-size:clamp(6px,calc(((100cqw - 49px) / 5 - 8px) / var(--n)),16px)}
+.link-button{width:100%;min-height:44px;margin-top:16px;font-size:14px;font-weight:700;border-radius:11px}
