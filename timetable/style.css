@@ -16,3 +16,6 @@
 /* 줄 간격만 5→3mm로 줄여 기존 260mm 안에 QR 자리를 만듦(카드 크기는 그대로) */
 .print-sheet{position:relative;padding-top:1mm}.sheet-note{margin-bottom:3mm}.print-pair{margin-bottom:3mm}
 .sheet-qr{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:2mm;font-size:9pt;line-height:1.5;color:#555}.sheet-qr img{width:21mm;height:21mm}.sheet-qr b{display:block;color:#222;font-size:10.5pt}}
+
+a.wordmark{text-decoration:none}.wordmark b{display:block;font-size:12px;font-weight:600;color:#446b5d;line-height:1.3}
+.insta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;padding:15px;border-radius:17px;background:#e7ece1;border:1px solid #d8e0d4;color:#324d40;text-decoration:none;font-size:15px;font-weight:750;line-height:1.4}.insta:hover{background:#dce5d5}.insta b{display:block;font-size:13px;font-weight:600;color:#576a5b}.insta:focus-visible,.wordmark:focus-visible{outline:3px solid #9cb9aa;outline-offset:2px}
