@@ -12,3 +12,7 @@
 /* 긴 글자는 칸에 맞게 줄이되, 입력 중엔 16px 유지(아이폰 자동 확대 방지) */
 .editable{container-type:inline-size}.cell-input:not(:focus):not(:placeholder-shown){font-size:clamp(6px,calc(((100cqw - 49px) / 5 - 8px) / var(--n)),16px)}
 .link-button{width:100%;min-height:44px;margin-top:16px;font-size:14px;font-weight:700;border-radius:11px}
+@media print{
+/* 줄 간격만 5→3mm로 줄여 기존 260mm 안에 QR 자리를 만듦(카드 크기는 그대로) */
+.print-sheet{position:relative;padding-top:1mm}.sheet-note{margin-bottom:3mm}.print-pair{margin-bottom:3mm}
+.sheet-qr{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:2mm;font-size:9pt;line-height:1.5;color:#555}.sheet-qr img{width:21mm;height:21mm}.sheet-qr b{display:block;color:#222;font-size:10.5pt}}
